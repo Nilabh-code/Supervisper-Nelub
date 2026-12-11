@@ -1,0 +1,97 @@
+{
+  "duration_s": 4.7,
+  "speech_s": 2.96,
+  "speech_ratio": 0.63,
+  "words_estimate": 7,
+  "text": null,
+  "pitch": {
+    "mean_hz": 238.2,
+    "sd_hz": 41.3,
+    "cv": 0.173,
+    "p10_hz": 198.4,
+    "p90_hz": 281.6,
+    "range_semitones": 6.1,
+    "slope_hz_per_s": -7.86,
+    "jitter": 0.0302
+  },
+  "pace": {
+    "syllables": 10,
+    "syllables_per_s": 3.38,
+    "syllables_per_min": 203.0,
+    "words_per_min": 140.0
+  },
+  "energy": {
+    "mean_db": -20.4,
+    "sd_db": 8.2
+  },
+  "pauses": {
+    "count": 1,
+    "mean_s": 1.07,
+    "ratio": 0.228
+  },
+  "affect": {
+    "arousal": 0.481,
+    "label": "engaged",
+    "valence": 0.22,
+    "valence_label": "negative",
+    "confidence": "low",
+    "method": "prosody heuristic (pitch variation, pace, loudness, pauses)"
+  },
+  "timeline": [
+    {
+      "t": 0.0,
+      "pitch_hz": 233.5,
+      "level_db": -17.9,
+      "voiced_ratio": 0.59,
+      "syllables": 5
+    },
+    {
+      "t": 1.0,
+      "pitch_hz": 186.0,
+      "level_db": -14.5,
+      "voiced_ratio": 0.22,
+      "syllables": 2
+    },
+    {
+      "t": 2.0,
+      "pitch_hz": 210.1,
+      "level_db": -19.6,
+      "voiced_ratio": 0.65,
+      "syllables": 6
+    },
+    {
+      "t": 3.0,
+      "pitch_hz": 243.1,
+      "level_db": -23.6,
+      "voiced_ratio": 0.97,
+      "syllables": 9
+    },
+    {
+      "t": 4.0,
+      "pitch_hz": 225.9,
+      "level_db": -21.0,
+      "voiced_ratio": 0.78,
+      "syllables": 7
+    }
+  ],
+  "changes": [
+    {
+      "t": 1.0,
+      "kind": "pitch",
+      "delta_semitones": -3.9,
+      "direction": "down"
+    },
+    {
+      "t": 2.0,
+      "kind": "pitch",
+      "delta_semitones": 2.1,
+      "direction": "up"
+    },
+    {
+      "t": 3.0,
+      "kind": "pitch",
+      "delta_semitones": 2.5,
+      "direction": "up"
+    }
+  ]
+}

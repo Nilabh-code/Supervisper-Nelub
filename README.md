@@ -54,6 +54,25 @@ launcher/build-macos.sh
 three tools are not on `PATH`; it produces an unsigned bundle, and code-signing
 still has to happen on a Mac with a Developer ID.
 
+## Supervisper Sense — prosody engine
+
+`sense/` is the start of the "immersive" layer: a local engine that reads the
+microphone alongside Superwhisper and measures **pitch, pace, energy, pauses and
+their changes**, turning that into an arousal estimate.
+
+```bash
+cd sense && uv venv && uv pip install -e .
+.venv/bin/sense analyze /opt/superwhisper/assets/self-check.wav
+.venv/bin/sense live --seconds 10
+```
+
+Pitch is validated against synthetic tones (100 Hz → 102.1, 220 → 221.0,
+90→200 Hz glide → median 136 vs analytic 134) and runs ~400× faster than real
+time. Pace is syllable-nuclei based (±15%); "emotion" is explicitly a prosody
+heuristic, not a classifier — see `sense/README.md`.
+
+Sample output: `docs/sense-sample.json`.
+
 ## Snapshot
 
 | | |

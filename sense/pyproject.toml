@@ -1,0 +1,16 @@
+[project]
+name = "supervisper-sense"
+version = "0.1.0"
+description = "Live prosody analysis for Superwhisper: pitch, pace, energy, and change detection"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.scripts]
+sense = "supervisper_sense.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["supervisper_sense"]
