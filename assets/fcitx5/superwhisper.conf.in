@@ -1,0 +1,9 @@
+[Addon]
+Name=Superwhisper
+Comment=Commits Superwhisper dictations into the focused text field
+Category=Module
+Version=3
+Library=@LIBRARY@
+Type=SharedLibrary
+OnDemand=False
+Configurable=False

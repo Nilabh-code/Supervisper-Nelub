@@ -1,0 +1,59 @@
+{
+  "directory": "cohere-transcribe-q4",
+  "archive": {
+    "path": ".cohere-transcribe-q4.tar.gz",
+    "bytes": 1380314984,
+    "sha256": "6935782faf8a4e22e251dfccc48ffd0971c0c3aa61408b8ebd22af13c253ffdb",
+    "url": "https://models.superwhisper.com/cohere-transcribe-q4.tar.gz"
+  },
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 4242,
+      "sha256": "745d17b6fd6eb3c507c2eb3d1d07c971c183ab55200be4dc4b6f12b62c1db012",
+      "url": ""
+    },
+    {
+      "path": "generation_config.json",
+      "bytes": 234,
+      "sha256": "a4837377b5696b1d04033536f25a6d0a11d5e613c6d7d75bf20ffc463ae642c6",
+      "url": ""
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 1582653139,
+      "sha256": "32d911bc37677aba1f0a42963fbb20cdadecfd4ae12be203351e99e32e4b8e9e",
+      "url": ""
+    },
+    {
+      "path": "preprocessor_config.json",
+      "bytes": 420,
+      "sha256": "9f297d330646ecc8ebb9dc5784f48b7c35b118c913e306a1ccd0192f2c976332",
+      "url": ""
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 4091,
+      "sha256": "1814ce01458ff6a72b04a6618e75f18ce627be4dc17619cd3a7cd7f71e137f0f",
+      "url": ""
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 1816694,
+      "sha256": "780ccca2de2ccd289971b1fb7d4f0b5ec2dc908872f6e350181c7eba9db3fa9f",
+      "url": ""
+    },
+    {
+      "path": "tokenizer.model",
+      "bytes": 492827,
+      "sha256": "6d21e6a83b2d0d3e1241a7817e4bef8eb63bcb7cfe4a2675af9a35ff3bbf0e14",
+      "url": ""
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 48138,
+      "sha256": "b462e16e04c9dbae82289b6ef9b080d8dbad331586ece3ebded0bd09996db636",
+      "url": ""
+    }
+  ]
+}

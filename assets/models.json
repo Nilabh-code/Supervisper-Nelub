@@ -1,0 +1,106 @@
+[
+  {
+    "id": "transcription",
+    "title": "Parakeet TDT 0.6B v3",
+    "description": "Offline Lite speech recognition in 25 European languages",
+    "voiceModelID": "parakeet-tdt-0.6b-v3-q4",
+    "files": [
+      {
+        "path": "parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+        "bytes": 485425504,
+        "url": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/90f082450fcbacdb54e5900c44ef697c9ea59622/parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+        "sha256": "b68557be1e3c40207fd7c4bd9d63f1d3316b963f15325bfb0cc16a8bb0ffd181"
+      }
+    ]
+  },
+  {
+    "id": "cohere-transcription",
+    "title": "Offline",
+    "description": "Cohere Transcribe higher-accuracy speech recognition",
+    "voiceModelID": "cohere-transcribe-q4",
+    "files": [
+      {
+        "path": "cohere-transcribe-03-2026-Q4_K_M.gguf",
+        "bytes": 1558162944,
+        "url": "https://models.superwhisper.com/cohere-transcribe-03-2026-Q4_K_M.gguf",
+        "sha256": "0ea56826d8bd5d74b7143a4a04e022dc1bb75452cfae49d98b6acb0c1d16a1fb"
+      }
+    ]
+  },
+  {
+    "id": "cleanup",
+    "title": "S1 Mini",
+    "description": "Required cleanup and tone model for Offline",
+    "files": [
+      {
+        "path": "s1-mini-v080-iq4_xs.gguf",
+        "bytes": 367803296,
+        "url": "https://models.superwhisper.com/s1-mini-v080-iq4_xs.gguf",
+        "sha256": "3907caa226bbefe9e2b642d736c3e29e7ce839b35f1d35029afc4adeabcfe4c7"
+      }
+    ]
+  },
+  {
+    "id": "vocabulary",
+    "title": "Acoustic vocabulary",
+    "description": "Offline pronunciation and audio vocabulary matching",
+    "files": [
+      {
+        "path": "supervocab/wav2vec2-xlsr-espeak-distill.int8.onnx",
+        "bytes": 122625078,
+        "sha256": "f55fbb6315af344a4f140ad829c6a9aabdd12d16ba05833e0789e505d931d121",
+        "url": "https://models.superwhisper.com/supervocab/supervocab-v2-onnx/wav2vec2-xlsr-espeak-distill.int8.onnx"
+      },
+      {
+        "path": "supervocab/wav2vec2-xlsr-espeak-distill.f16.gguf",
+        "bytes": 189609632,
+        "sha256": "cf59a2d641d6b89cacb801ce091b2aef3687a8ae717775184e0ea2aa1c2df5aa",
+        "url": "https://models.superwhisper.com/supervocab/supervocab-v2-gguf/wav2vec2-xlsr-espeak-distill.f16.gguf",
+        "optional": true
+      },
+      {
+        "path": "supervocab/vocab.json",
+        "bytes": 5424,
+        "sha256": "3265d692b6f569cd4736eb2db649a29f32152fdf4c74e5b1931accc143c95f8b",
+        "url": "https://models.superwhisper.com/supervocab/supervocab-v2-onnx/vocab.json"
+      },
+      {
+        "path": "supervocab/g2p-encoder.int8.onnx",
+        "bytes": 14688287,
+        "sha256": "41d9f14f5701a72c8dd75f0a061a81c7bab79e27f653f8640770e84312b5493e",
+        "url": "https://models.superwhisper.com/supervocab/supervocab-v2-onnx/g2p-encoder.int8.onnx"
+      },
+      {
+        "path": "supervocab/g2p-decoder.int8.onnx",
+        "bytes": 6799547,
+        "sha256": "9e8554b371f08d676aca2bfddb49023ffb2b77c3d12eb228ce682a2eb46f3af1",
+        "url": "https://models.superwhisper.com/supervocab/supervocab-v2-onnx/g2p-decoder.int8.onnx"
+      },
+      {
+        "path": "supervocab/phoneme_cost.u8",
+        "bytes": 153664,
+        "sha256": "4b877906574976b7859a603d3d166dfb143cac8fb04de94d872f416c07107e19",
+        "url": "https://models.superwhisper.com/supervocab/supervocab-v2-onnx/phoneme_cost.u8"
+      },
+      {
+        "path": "supervocab/common-en.txt",
+        "bytes": 36802,
+        "sha256": "8e740b9c5e5c05b9cac19219e05e181cc4115c477f63bff9e26b878ed162282f",
+        "url": "https://models.superwhisper.com/supervocab/common-words/en.txt"
+      }
+    ]
+  },
+  {
+    "id": "voice-detection",
+    "title": "Voice detection",
+    "description": "Local silence removal (Silero VAD)",
+    "files": [
+      {
+        "path": "vad-v2.onnx",
+        "bytes": 2845718,
+        "sha256": "7671cd04b004e9076da0d4a7b1a5aec36adf161c39230c1cb94a4fd5db6bbd28",
+        "url": "https://models.superwhisper.com/vad-v2.onnx"
+      }
+    ]
+  }
+]

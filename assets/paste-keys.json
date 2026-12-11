@@ -1,0 +1,8 @@
+{
+  "terminal": "ctrl+shift+v",
+  "default": "ctrl+v",
+  "classes": {
+    "emacs": "shift+insert", "gvim": "shift+insert", "neovide": "shift+insert",
+    "xterm": "shift+insert", "urxvt": "shift+insert", "st-256color": "shift+insert"
+  }
+}

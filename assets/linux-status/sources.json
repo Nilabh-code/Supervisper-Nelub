@@ -1,0 +1,119 @@
+[
+  {
+    "frame": "IconComplete",
+    "codepoint": "0xe000",
+    "marker": {
+      "codepoint": "0xe100",
+      "opacity": 1.0,
+      "color": "#38D42B"
+    },
+    "source": "IconComplete-complete-dark.svg",
+    "sha256": "d6b6575230657c9285aec62f3ee7684c3b2184ad914ca8d884cdc9df87d8c7bc"
+  },
+  {
+    "frame": "IconLoading",
+    "codepoint": "0xe001",
+    "marker": {
+      "codepoint": "0xe101",
+      "opacity": 1.0,
+      "color": "#FFB800"
+    },
+    "source": "IconLoading-init-dark.svg",
+    "sha256": "c0419f6a729253f0ae3234cdc61854299418ce0f7fc12b269854690fd3eacd61"
+  },
+  {
+    "frame": "IconReady",
+    "codepoint": "0xe002",
+    "marker": null,
+    "source": "IconReady-ready-dark-1.svg",
+    "sha256": "9fd129a3c6386547f91ae1460176cec977087025abcb1f3bfdbb965b725939db"
+  },
+  {
+    "frame": "IconReady1",
+    "codepoint": "0xe003",
+    "marker": {
+      "codepoint": "0xe103",
+      "opacity": 0.5,
+      "color": null
+    },
+    "source": "IconReady1-ready-dark-1.svg",
+    "sha256": "461c81aa06324882abb34a8a3038142ed5090614536e27bcae3c902800004109"
+  },
+  {
+    "frame": "IconReady2",
+    "codepoint": "0xe004",
+    "marker": {
+      "codepoint": "0xe104",
+      "opacity": 0.5,
+      "color": null
+    },
+    "source": "IconReady2-ready-dark-2.svg",
+    "sha256": "7a3e0282bbc4b64ee94acfbede1b3aa29684696e4624657a2b471fa351855007"
+  },
+  {
+    "frame": "IconReady3",
+    "codepoint": "0xe005",
+    "marker": {
+      "codepoint": "0xe105",
+      "opacity": 0.5,
+      "color": null
+    },
+    "source": "IconReady3-ready-dark-3.svg",
+    "sha256": "face61f873fda47a9cc5db246a137e8cc999d222094572edcf1bba22367c730a"
+  },
+  {
+    "frame": "IconReady4",
+    "codepoint": "0xe006",
+    "marker": {
+      "codepoint": "0xe106",
+      "opacity": 0.5,
+      "color": null
+    },
+    "source": "IconReady4-ready-dark-4.svg",
+    "sha256": "e098d1517b79bf821d7d2ef345d10d207a758b350ac8312a06676d951cd1fcc9"
+  },
+  {
+    "frame": "IconReady5",
+    "codepoint": "0xe007",
+    "marker": {
+      "codepoint": "0xe107",
+      "opacity": 0.5,
+      "color": null
+    },
+    "source": "IconReady5-ready-dark-5.svg",
+    "sha256": "7afc25662c5688a041b5782daca4b72b64fd05d2d217ef825719f97b1e130c59"
+  },
+  {
+    "frame": "IconReady6",
+    "codepoint": "0xe008",
+    "marker": {
+      "codepoint": "0xe108",
+      "opacity": 0.5,
+      "color": null
+    },
+    "source": "IconReady6-ready-dark-6.svg",
+    "sha256": "450532baa0d6e2528fd7a8ced35f4d675354334a26549ab493b3dd6139dae3cc"
+  },
+  {
+    "frame": "IconRecording",
+    "codepoint": "0xe009",
+    "marker": {
+      "codepoint": "0xe109",
+      "opacity": 1.0,
+      "color": "#E11414"
+    },
+    "source": "IconRecording-recording-dark.svg",
+    "sha256": "08015e632d28c4eaf2665e0787ee7ef480f845323651aa9f667980569abccdce"
+  },
+  {
+    "frame": "IconWorking",
+    "codepoint": "0xe00a",
+    "marker": {
+      "codepoint": "0xe10a",
+      "opacity": 1.0,
+      "color": "#2B8DD4"
+    },
+    "source": "IconWorking-working-dark.svg",
+    "sha256": "2436ff680ee22e9490acfbe63c1aebb5ef2583c3158843c5a94dc03e30867d79"
+  }
+]

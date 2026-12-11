@@ -1,0 +1,8 @@
+{
+  "gitCommit": "6868ca0326a1cdce532667b9016389d644a3a863",
+  "modelsIncluded": false,
+  "profile": "portable-vulkan",
+  "sourceDateEpoch": 1796168762,
+  "target": "x86_64-unknown-linux-gnu",
+  "version": "1.4.1"
+}

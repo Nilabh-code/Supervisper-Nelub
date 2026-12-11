@@ -1,0 +1,116 @@
+{
+  "repository": "superultrainc/superwhisper",
+  "commit": "36af993d15cfe23d8be35f6ec610fb0b355e32d7",
+  "files": [
+    {
+      "file": "IconComplete-complete-dark.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconComplete.imageset/complete-dark.svg",
+      "gitBlob": "5a8681cf3f4d4b29b10b6d04cab6654e0ccb743a"
+    },
+    {
+      "file": "IconComplete-complete-light.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconComplete.imageset/complete-light.svg",
+      "gitBlob": "63dc18f8a3e0c02ed1c927b688256be632cfbd86"
+    },
+    {
+      "file": "IconLoading-init-dark.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconLoading.imageset/init-dark.svg",
+      "gitBlob": "cb0c1ef594775df898d11a556b7d010e7a5683c8"
+    },
+    {
+      "file": "IconLoading-init-light.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconLoading.imageset/init-light.svg",
+      "gitBlob": "81b06671b6b48d02005ccdd7f1f53d2dfd081cec"
+    },
+    {
+      "file": "IconReady-ready-dark-1.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady.imageset/ready-dark-1.svg",
+      "gitBlob": "29660c840c7d0f550ace654be77a79290a001179"
+    },
+    {
+      "file": "IconReady-ready-light-1.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady.imageset/ready-light-1.svg",
+      "gitBlob": "32f5b61c01a7e6696826c1773bc4d9910bfed3e2"
+    },
+    {
+      "file": "IconReady1-ready-dark-1.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady1.imageset/ready-dark-1.svg",
+      "gitBlob": "e9e5e6b3fa3ce03d13f599e07bd5e626786c7fba"
+    },
+    {
+      "file": "IconReady1-ready-light-1.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady1.imageset/ready-light-1.svg",
+      "gitBlob": "73385b3f91c836e8106a0ec27fd4b255eae19b0c"
+    },
+    {
+      "file": "IconReady2-ready-dark-2.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady2.imageset/ready-dark-2.svg",
+      "gitBlob": "7b186a9507a4544ff5bdd79c6ac9d872e9501158"
+    },
+    {
+      "file": "IconReady2-ready-light-2.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady2.imageset/ready-light-2.svg",
+      "gitBlob": "ab6c7db709ba08ca07e2a8a60f94805dda9f4db4"
+    },
+    {
+      "file": "IconReady3-ready-dark-3.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady3.imageset/ready-dark-3.svg",
+      "gitBlob": "a84e31e0e2538c8b9f9bbdebef9538a9a93e94c0"
+    },
+    {
+      "file": "IconReady3-ready-light-3.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady3.imageset/ready-light-3.svg",
+      "gitBlob": "bf46fafeac9b50c9dfb01ed2f87551e24b1f77f3"
+    },
+    {
+      "file": "IconReady4-ready-dark-4.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady4.imageset/ready-dark-4.svg",
+      "gitBlob": "9ca1881084b0df9ddf967ec2910be69c99a06efb"
+    },
+    {
+      "file": "IconReady4-ready-light-4.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady4.imageset/ready-light-4.svg",
+      "gitBlob": "e89925d7675cea688c7c69a8087fde320f0142e8"
+    },
+    {
+      "file": "IconReady5-ready-dark-5.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady5.imageset/ready-dark-5.svg",
+      "gitBlob": "2b0b84788afffed08a88b1fd21e2a07f7679687e"
+    },
+    {
+      "file": "IconReady5-ready-light-5.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady5.imageset/ready-light-5.svg",
+      "gitBlob": "acbc048ab530da7be6ebfa1f5d20e02bdddac630"
+    },
+    {
+      "file": "IconReady6-ready-dark-6.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady6.imageset/ready-dark-6.svg",
+      "gitBlob": "57aaee19eb7e1d9b64f081dca6027ec9368cb78d"
+    },
+    {
+      "file": "IconReady6-ready-light-6.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconReady6.imageset/ready-light-6.svg",
+      "gitBlob": "9ffc8f5cfd9248ac330de1acb55a720c338f053a"
+    },
+    {
+      "file": "IconRecording-recording-dark.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconRecording.imageset/recording-dark.svg",
+      "gitBlob": "bc24c786af9e6c94b1b3d75c9d0d6282ae46e1bb"
+    },
+    {
+      "file": "IconRecording-recording-light.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconRecording.imageset/recording-light.svg",
+      "gitBlob": "2f2736dfe8de146ab8964c21f65ea879728a06b4"
+    },
+    {
+      "file": "IconWorking-working-dark.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconWorking.imageset/working-dark.svg",
+      "gitBlob": "4d56efbe66de5891bea7d656d9d61cccdf06b119"
+    },
+    {
+      "file": "IconWorking-working-light.svg",
+      "sourcePath": "superwhisper/superwhisper/Assets.xcassets/IconWorking.imageset/working-light.svg",
+      "gitBlob": "2a186e733f05e1aa9ef7bfbab6abf9368038170d"
+    }
+  ]
+}

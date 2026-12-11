@@ -1,0 +1,15 @@
+{
+  "uuid": "superwhisper@superwhisper.com",
+  "name": "Superwhisper",
+  "description": "Shows Superwhisper's recording pill above your windows and its menu in the top bar, and pastes your dictation without a remote-control session. Needs the Superwhisper app.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://superwhisper.com",
+  "version-name": "1"
+}

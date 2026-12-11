@@ -1,0 +1,29 @@
+{
+  "_comment": "Language and tone choices offered by the tray menu. Cloud languages are assets/languages.json. liteIds: Parakeet TDT 0.6B v3, keep in sync with PARAKEET_LANGUAGES in app/src/general.rs.",
+  "offlineLanguages": [
+    ["auto", "Automatic"],
+    ["en", "English"],
+    ["en-GB", "English (British)"],
+    ["fr", "French"],
+    ["de", "German"],
+    ["it", "Italian"],
+    ["es", "Spanish"],
+    ["pt", "Portuguese"],
+    ["el", "Greek"],
+    ["nl", "Dutch"],
+    ["pl", "Polish"],
+    ["zh", "Chinese"],
+    ["ja", "Japanese"],
+    ["ko", "Korean"],
+    ["vi", "Vietnamese"],
+    ["ar", "Arabic"]
+  ],
+  "liteIds": ["auto", "en", "en-GB", "bg", "hr", "cs", "da", "nl", "et", "fi", "fr", "de", "el", "hu", "it", "lv", "lt", "mt", "pl", "pt", "ro", "ru", "sk", "sl", "es", "sv", "uk"],
+  "tones": [
+    ["casual", "Casual"],
+    ["semi-casual", "Semi-casual"],
+    ["balanced", "Balanced"],
+    ["semi-formal", "Semi-formal"],
+    ["formal", "Formal"]
+  ]
+}

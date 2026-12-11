@@ -1,0 +1,33 @@
+{
+  "repository": "superultrainc/superwhisper",
+  "commit": "36af993d15cfe23d8be35f6ec610fb0b355e32d7",
+  "sourceDirectory": "superwhisper/superwhisper/SoundFX",
+  "conversion": "ffmpeg -i NAME.m4a -ar 44100 -ac 1 -c:a pcm_s16le NAME.wav",
+  "sha256": {
+    "Notification.wav": "fea95486c71688056b9000de3359bbc03842800480d02e436c41d48a7919c11a",
+    "NotificationError.wav": "87730e3dfe20173a81d43c1820642cc0e17559795a669abc8ea8d13c2e0ffa84",
+    "Start.wav": "94a1c1e84f018f87ece49c8c28e6e1c2f468462d8cd537ca0efe9d74ff7d8e01",
+    "StartClassic.wav": "8cccf96db0430c4415b24e3e8e0fc031cfd56d17f475580fe1267f384f0af586",
+    "Stop.wav": "8d3a21e76a5f2513d6cd06bc3be0ffe44087ca62ff3242f13bbdf85d2a93fb87",
+    "StopClassic.wav": "854571bfda131d3b9865981c11b6130b6feb1d6f5a46682e596d50a18e95edc9",
+    "noResult1.wav": "5c6f36c484d7cf60616c8119d183619caa6fe0fb338216beedcde1a6f96d0784"
+  },
+  "generated": {
+    "source": "ElevenLabs sound generation API (v1/sound-generation), 0.5 s, prompt_influence 0.7, 2026-11-09",
+    "StartMechanical.wav": {
+      "prompts": [
+        "A single deep thocky mechanical keyboard keypress, lubed linear switch, foam-dampened case, close mic, dry, no reverb, one key only",
+        "A single soft marbly thock from a premium custom mechanical keyboard spacebar press, warm and deep, isolated sound effect"
+      ],
+      "processing": "each cut to its loudest strike; the first high-passed at 400 Hz (the click) over the second low-passed at 400 Hz (the body, x1.6); trimmed to 280 ms with a 20 ms fade; RMS -36.6 dBFS (-28 as played, +8.6 dB), peak capped at -10.1 dBFS",
+      "sha256": "4a0422556fd9e5d387979571abc67917186521f1c80feed967206b53fb6624cb"
+    },
+    "StopMechanical.wav": {
+      "prompts": [
+        "Single crisp but soft keyboard key release sound, PBT keycap, foam-dampened, tiny and clean, isolated sound effect"
+      ],
+      "processing": "trimmed to its strike (215 ms) with a 20 ms fade; RMS -39.5 dBFS (2.9 dB under the start cue, as the shipped pairs are)",
+      "sha256": "4eee8ae83e74e06e83a5b8f2e81967e4f8f285105016e5dc18ac0a8583024981"
+    }
+  }
+}
