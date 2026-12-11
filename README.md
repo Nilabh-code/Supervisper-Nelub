@@ -1,16 +1,58 @@
 # Supervisper-Nelub
 
-A snapshot of the **Superwhisper** install on this PC, taken 2026-12-11.
+A snapshot of the **Superwhisper** install on this PC, taken 2026-12-11, plus
+**Supervisper** — a small MIT launcher that opens it.
 
-It is a straight copy of `/opt/superwhisper` — 110 files, 198 MB — plus the two
-small files outside that folder which launch and supervise it (`packaging/`).
-Nothing was modified apart from adding this README, `NOTICE.md`, `.gitattributes`
-and `SHA256SUMS`.
+![Superwhisper's settings window, opened by Supervisper](docs/screenshots/configuration.png)
+
+A straight copy of `/opt/superwhisper` — 110 files, 198 MB — plus the two small
+files outside that folder which launch and supervise it (`packaging/`), and the
+launcher source in `launcher/`.
 
 > **This is not my software.** Superwhisper is a commercial dictation product by
 > GoodAfternoon (superwhisper.com). The binaries here are proprietary and are
 > included only as a personal backup of a licensed install. The one open-source
-> piece is the Omarchy bar panel, MIT licensed — see `NOTICE.md`.
+> piece shipped by them is the Omarchy bar panel, MIT licensed — see `NOTICE.md`.
+> The launcher under `launcher/` is mine, also MIT.
+
+## Download
+
+Releases carry the **launcher only** — no vendor binaries, no models:
+
+| Platform | Asset | Needs |
+|---|---|---|
+| Linux x86-64 | `Supervisper-0.1.0-x86_64.AppImage` | Superwhisper installed (`/opt/superwhisper`) |
+| macOS 12+ | `Supervisper-0.1.0.dmg` | Superwhisper in `/Applications` |
+
+The launcher finds Superwhisper, starts its user service if it is stopped, and
+opens the official settings window. If Superwhisper is missing it says so and
+opens the download page instead.
+
+```bash
+chmod +x Supervisper-0.1.0-x86_64.AppImage
+./Supervisper-0.1.0-x86_64.AppImage          # opens the window
+./Supervisper-0.1.0-x86_64.AppImage --status # daemon JSON
+```
+
+On macOS the bundle is **unsigned**: first launch is right-click → **Open**, or
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Supervisper.app
+```
+
+## Build the launcher
+
+```bash
+# Linux AppImage (needs appimagetool + mksquashfs + ImageMagick)
+launcher/build-linux.sh
+
+# macOS .app + .dmg, built on Linux (needs hfsprogs and libdmg-hfsplus)
+launcher/build-macos.sh
+```
+
+`launcher/build-macos.sh` takes `MKFS_HFSPLUS`, `HFSPLUS` and `DMG_TOOL` if the
+three tools are not on `PATH`; it produces an unsigned bundle, and code-signing
+still has to happen on a Mac with a Developer ID.
 
 ## Snapshot
 

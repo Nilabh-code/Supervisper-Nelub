@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Supervisper
+GenericName=Dictation
+Comment=Launcher for Superwhisper dictation (Superwhisper itself is not included)
+Exec=supervisper
+Icon=supervisper
+Terminal=false
+Categories=AudioVideo;Utility;
+Keywords=dictation;speech;voice;transcription;superwhisper;
+StartupNotify=true
+StartupWMClass=Supervisper
+X-AppImage-Version=0.1.0
