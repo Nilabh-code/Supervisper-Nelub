@@ -1,9 +1,12 @@
 # Supervisper-Nelub
 
 A snapshot of the **Superwhisper** install on this PC, taken 2026-12-11, plus
-**Supervisper** — a small MIT launcher that opens it.
+**Supervisper** — a small MIT launcher that opens it, and **Supervisper Sense**,
+a prosody HUD that shows pitch, pace and arousal while you dictate.
 
 ![Superwhisper's settings window, opened by Supervisper](docs/screenshots/configuration.png)
+
+![The prosody HUD: pitch ribbon, syllable rate and arousal](docs/screenshots/hud.png)
 
 A straight copy of `/opt/superwhisper` — 110 files, 198 MB — plus the two small
 files outside that folder which launch and supervise it (`packaging/`), and the
@@ -13,26 +16,32 @@ launcher source in `launcher/`.
 > GoodAfternoon (superwhisper.com). The binaries here are proprietary and are
 > included only as a personal backup of a licensed install. The one open-source
 > piece shipped by them is the Omarchy bar panel, MIT licensed — see `NOTICE.md`.
-> The launcher under `launcher/` is mine, also MIT.
+> The launcher under `launcher/` and the engine under `sense/` are mine, MIT.
 
 ## Download
 
-Releases carry the **launcher only** — no vendor binaries, no models:
+Releases carry the **launcher and the analysis engine** — no vendor binaries, no
+models:
 
 | Platform | Asset | Needs |
 |---|---|---|
-| Linux x86-64 | `Supervisper-0.1.0-x86_64.AppImage` | Superwhisper installed (`/opt/superwhisper`) |
-| macOS 12+ | `Supervisper-0.1.0.dmg` | Superwhisper in `/Applications` |
+| Linux x86-64 | `Supervisper-0.2.0-x86_64.AppImage` | Superwhisper installed (`/opt/superwhisper`), Quickshell for the HUD |
+| macOS 12+ | `Supervisper-0.2.0.dmg` | Superwhisper in `/Applications` |
 
-The launcher finds Superwhisper, starts its user service if it is stopped, and
-opens the official settings window. If Superwhisper is missing it says so and
-opens the download page instead.
+The launcher finds Superwhisper, starts its user service if it is stopped, opens
+the official settings window, and starts the HUD in the background (Linux).
+If Superwhisper is missing it says so and opens the download page instead.
 
 ```bash
-chmod +x Supervisper-0.1.0-x86_64.AppImage
-./Supervisper-0.1.0-x86_64.AppImage          # opens the window
-./Supervisper-0.1.0-x86_64.AppImage --status # daemon JSON
+chmod +x Supervisper-0.2.0-x86_64.AppImage
+./Supervisper-0.2.0-x86_64.AppImage          # window + HUD
+./Supervisper-0.2.0-x86_64.AppImage --hud    # HUD only
+./Supervisper-0.2.0-x86_64.AppImage --stop   # stop the HUD
+./Supervisper-0.2.0-x86_64.AppImage --status # daemon JSON
 ```
+
+The HUD is a Quickshell layer surface: transparent, click-through, and visible
+only while Superwhisper is recording. `SUPERVISPER_HUD=0` disables it.
 
 On macOS the bundle is **unsigned**: first launch is right-click → **Open**, or
 
@@ -40,10 +49,15 @@ On macOS the bundle is **unsigned**: first launch is right-click → **Open**, o
 xattr -dr com.apple.quarantine /Applications/Supervisper.app
 ```
 
+macOS ships the launcher only; the HUD is Linux/Quickshell for now. The engine
+itself is portable and can be run from source on macOS (`cd sense && uv venv &&
+uv pip install -e .`).
+
 ## Build the launcher
 
 ```bash
-# Linux AppImage (needs appimagetool + mksquashfs + ImageMagick)
+# Linux AppImage (needs appimagetool + mksquashfs + ImageMagick; freezes sense
+# with PyInstaller if sense/build/dist/sense is missing)
 launcher/build-linux.sh
 
 # macOS .app + .dmg, built on Linux (needs hfsprogs and libdmg-hfsplus)
@@ -56,22 +70,30 @@ still has to happen on a Mac with a Developer ID.
 
 ## Supervisper Sense — prosody engine
 
-`sense/` is the start of the "immersive" layer: a local engine that reads the
-microphone alongside Superwhisper and measures **pitch, pace, energy, pauses and
-their changes**, turning that into an arousal estimate.
+`sense/` is the "immersive" layer: a local engine that reads the microphone
+alongside Superwhisper and measures **pitch, pace, energy, pauses and their
+changes**, turning that into an arousal estimate. The HUD in the AppImage is
+just a view onto it.
 
 ```bash
 cd sense && uv venv && uv pip install -e .
 .venv/bin/sense analyze /opt/superwhisper/assets/self-check.wav
-.venv/bin/sense live --seconds 10
+.venv/bin/sense live --seconds 10      # terminal meter
+.venv/bin/sense stream                 # JSONL, only while superwhisper records
+.venv/bin/sense history                # per-dictation summaries
 ```
+
+`stream` polls `superwhisper status`, opens the mic only while the daemon is
+recording, and appends a one-line summary of each dictation to
+`~/.local/share/supervisper/prosody.jsonl` (`--no-remember` opts out). No audio
+is written or sent anywhere.
 
 Pitch is validated against synthetic tones (100 Hz → 102.1, 220 → 221.0,
 90→200 Hz glide → median 136 vs analytic 134) and runs ~400× faster than real
 time. Pace is syllable-nuclei based (±15%); "emotion" is explicitly a prosody
 heuristic, not a classifier — see `sense/README.md`.
 
-Sample output: `docs/sense-sample.json`.
+Sample output: `docs/sense-sample.json`. Screenshot: `docs/screenshots/hud.png`.
 
 ## Snapshot
 

@@ -13,7 +13,7 @@ set -euo pipefail
 
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 root="$(dirname -- "$here")"
-version="${VERSION:-0.1.0}"
+version="${VERSION:-0.2.0}"
 out="$root/dist"
 app="$out/Supervisper.app"
 stage="$out/dmg-stage"

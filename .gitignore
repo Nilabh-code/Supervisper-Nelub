@@ -1,4 +1,5 @@
 dist/
 sense/.venv/
+sense/build/
 __pycache__/
 *.pyc

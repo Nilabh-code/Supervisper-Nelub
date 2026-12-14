@@ -15,11 +15,24 @@ uv venv && uv pip install -e .
 .venv/bin/sense analyze talk.ogg --json
 .venv/bin/sense live                 # real-time meter, Ctrl-C to stop
 .venv/bin/sense live --seconds 10 --json
-.venv/bin/sense live --device alsa_input.usb-... 
+.venv/bin/sense live --device alsa_input.usb-...
+.venv/bin/sense stream               # JSONL frames for the HUD, only while dictating
+.venv/bin/sense history              # one summary line per past dictation
 ```
 
 `live` prints a meter line at 5 Hz (level, pitch, syll/min, arousal) and flags
 arousal jumps as events.
+
+`stream` asks `superwhisper status` whether the daemon is **recording**, opens
+the microphone only then, emits `start` / `frame` / `stop` JSON lines, and
+appends a summary of each dictation to
+`~/.local/share/supervisper/prosody.jsonl`. Use `--no-remember` to keep it
+ephemeral, `--demo` for synthetic frames.
+
+`history` reads that store and shows duration, pitch, syllable rate and arousal
+per dictation, plus the trend across them.
+
+The HUD itself lives in `../hud/` (Quickshell layer surface).
 
 ## What it measures
 
@@ -30,6 +43,7 @@ arousal jumps as events.
 | Pace | syllable nuclei: energy-envelope peaks ≥ 6 dB above floor, ≥ 120 ms apart |
 | Energy | RMS in dB, sd (dynamic range) |
 | Pauses | gaps ≥ 250 ms between speech segments, pause ratio |
+| Activity | energy above an absolute gate (≥ −52 dB) plus voicing, so fans and hiss are not "speech" |
 | Change detection | ≥ 2 semitones pitch step or ≥ 6 dB level step per second bucket |
 
 `analyze` returns JSON: totals, a 1-second `timeline`, and a `changes` list.

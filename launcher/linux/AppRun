@@ -4,7 +4,27 @@
 
 set -u
 
+VERSION="0.2.0"
 DOWNLOAD_URL="https://superwhisper.com/download"
+
+APPDIR="${APPDIR:-}"
+HUD_DIR=""
+for d in "$APPDIR/usr/lib/supervisper/hud" "$(dirname -- "$(readlink -f "$0")")/../lib/supervisper/hud"; do
+  [ -f "$d/shell.qml" ] && HUD_DIR="$(readlink -f "$d")" && break
+done
+
+SENSE_BIN="${SENSE_BIN:-}"
+if [ -z "$SENSE_BIN" ]; then
+  for b in "$APPDIR/usr/lib/supervisper/sense" "$(dirname -- "$(readlink -f "$0")")/../lib/supervisper/sense"; do
+    [ -x "$b" ] && SENSE_BIN="$(readlink -f "$b")" && break
+  done
+fi
+if [ -z "$SENSE_BIN" ] && command -v sense >/dev/null 2>&1; then
+  SENSE_BIN="$(command -v sense)"
+fi
+
+RUNTIME="${XDG_RUNTIME_DIR:-/tmp}/supervisper"
+PIDFILE="$RUNTIME/hud.pid"
 
 notify() {
   command -v notify-send >/dev/null 2>&1 && notify-send "Supervisper" "$1" 2>/dev/null
@@ -27,6 +47,33 @@ find_cli() {
   command -v superwhisper 2>/dev/null || return 1
 }
 
+hud_available() {
+  [ -n "$HUD_DIR" ] && [ -n "$SENSE_BIN" ] && command -v qs >/dev/null 2>&1
+}
+
+start_hud() {
+  [ "${SUPERVISPER_HUD:-1}" = "0" ] && return 0
+  hud_available || return 1
+  if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+    return 0
+  fi
+  mkdir -p "$RUNTIME"
+  SENSE_BIN="$SENSE_BIN" setsid qs -p "$HUD_DIR" >/dev/null 2>&1 &
+  echo $! > "$PIDFILE"
+  return 0
+}
+
+stop_hud() {
+  if [ -f "$PIDFILE" ]; then
+    kill "$(cat "$PIDFILE")" 2>/dev/null || true
+    rm -f "$PIDFILE"
+  fi
+  if [ -n "$HUD_DIR" ]; then
+    pkill -f "$HUD_DIR" 2>/dev/null || true
+  fi
+  return 0
+}
+
 CLI="$(find_cli || true)"
 
 case "${1:-}" in
@@ -37,20 +84,38 @@ case "${1:-}" in
     fi
     exec "$CLI" status
     ;;
+  --hud)
+    if ! hud_available; then
+      echo "Supervisper: the HUD needs Quickshell (qs) and the bundled sense engine." >&2
+      exit 1
+    fi
+    exec env SENSE_BIN="$SENSE_BIN" qs -p "$HUD_DIR"
+    ;;
+  --hud-demo)
+    exec env SENSE_BIN="$SENSE_BIN" SENSE_ARGS="--demo" qs -p "$HUD_DIR"
+    ;;
+  --stop)
+    stop_hud
+    printf 'Supervisper: HUD stopped\n'
+    exit 0
+    ;;
   --version|-v)
-    printf 'Supervisper 0.1.0\n'
+    printf 'Supervisper %s\n' "$VERSION"
     exit 0
     ;;
   --help|-h)
-    cat <<'EOF'
-Supervisper 0.1.0 — launcher for Superwhisper dictation
+    cat <<EOF
+Supervisper $VERSION — launcher for Superwhisper dictation
 
-  supervisper             open the Superwhisper window
+  supervisper             open Superwhisper and start the prosody HUD
+  supervisper --hud       start only the HUD (pitch, pace, arousal)
+  supervisper --hud-demo  start the HUD with synthetic data
+  supervisper --stop      stop a running HUD
   supervisper --status    print the daemon status JSON
   supervisper --version   print this launcher's version
 
 Supervisper is a front-end. Superwhisper must be installed separately:
-https://superwhisper.com/download
+$DOWNLOAD_URL
 EOF
     exit 0
     ;;
@@ -67,6 +132,12 @@ fi
 if ! "$CLI" status >/dev/null 2>&1; then
   systemctl --user start superwhisper >/dev/null 2>&1 || true
   sleep 1
+fi
+
+if [ -n "$HUD_DIR" ] && [ -n "$SENSE_BIN" ] && ! command -v qs >/dev/null 2>&1; then
+  notify "Quickshell is not installed — install it for the prosody HUD."
+elif ! start_hud; then
+  true
 fi
 
 exec "$CLI" settings

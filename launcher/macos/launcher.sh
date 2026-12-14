@@ -34,12 +34,12 @@ case "${1:-}" in
     exec "$CLI" status
     ;;
   --version|-v)
-    printf 'Supervisper 0.1.0\n'
+    printf 'Supervisper 0.2.0\n'
     exit 0
     ;;
   --help|-h)
     cat <<'EOF'
-Supervisper 0.1.0 — launcher for Superwhisper dictation (macOS)
+Supervisper 0.2.0 — launcher for Superwhisper dictation (macOS)
 
   Supervisper             open the Superwhisper window
   Supervisper --status    print the daemon status JSON

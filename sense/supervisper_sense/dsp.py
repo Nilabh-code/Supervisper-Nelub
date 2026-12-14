@@ -67,10 +67,12 @@ def smooth(x: np.ndarray, width: int) -> np.ndarray:
 
 
 def vad(db: np.ndarray, voiced: np.ndarray) -> np.ndarray:
-    floor = np.percentile(db, 10)
-    loud = db > floor + 8.0
-    # Energy alone is enough to mark activity; voicing refines it inside speech.
-    return loud | (voiced & (db > floor + 4.0))
+    floor = float(np.percentile(db, 10))
+    # Absolute floor: a fan or a hiss can be 10 dB above the noise floor and still
+    # be far below speech. Without this gate, noise becomes "syllables".
+    gate = max(floor + 8.0, min(-52.0, floor + 22.0))
+    loud = db > gate
+    return loud | (voiced & (db > gate - 4.0))
 
 
 def segments(mask: np.ndarray, hop: float) -> list[tuple[int, int]]:
@@ -83,15 +85,25 @@ def segments(mask: np.ndarray, hop: float) -> list[tuple[int, int]]:
     return list(zip(starts.tolist(), ends.tolist()))
 
 
-def syllable_nuclei(db: np.ndarray, mask: np.ndarray, hop: float) -> np.ndarray:
-    """Indices of energy peaks that look like syllables."""
+def syllable_nuclei(db: np.ndarray, mask: np.ndarray, hop: float,
+                    voiced: np.ndarray | None = None) -> np.ndarray:
+    """Indices of energy peaks that look like syllables.
+
+    A peak only counts when it is inside speech and on a voiced frame: steady
+    broadband noise produces energy peaks too, but they are not syllables.
+    """
     if len(db) < 5:
         return np.array([], dtype=int)
     env = smooth(db, 5)
-    floor = np.percentile(db, 10)
+    floor = float(np.percentile(db, 10))
+    if voiced is not None and len(voiced) == len(db):
+        voiced_at = voiced
+    else:
+        voiced_at = np.ones(len(db), dtype=bool)
+
     cand = []
     for i in range(1, len(env) - 1):
-        if not mask[i] or env[i] < floor + 6.0:
+        if not mask[i] or env[i] < floor + 8.0 or not voiced_at[i]:
             continue
         if env[i] >= env[i - 1] and env[i] > env[i + 1]:
             cand.append(i)

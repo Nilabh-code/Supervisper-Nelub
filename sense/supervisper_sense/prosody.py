@@ -76,8 +76,10 @@ def analyze(x: np.ndarray, sr: int, text: str | None = None) -> dict:
     dbv = db[mask]
 
     # Pace
-    nuclei = dsp.syllable_nuclei(db, mask, hop)
+    nuclei = dsp.syllable_nuclei(db, mask, hop, voiced=f0 > 0)
     syllables = int(len(nuclei))
+    if len(f0) and float(np.mean(f0 > 0)) < 0.12:
+        syllables = 0
     syllable_rate = (syllables / speech_s * 60.0) if speech_s > 0.2 else 0.0
 
     # Pitch
@@ -99,6 +101,8 @@ def analyze(x: np.ndarray, sr: int, text: str | None = None) -> dict:
     speech_ratio = speech_s / duration_s if duration_s > 0 else 0.0
 
     arousal = arousal_from(cv, syllable_rate / 60.0, loud_sd, speech_ratio)
+    # A window that is mostly silence or noise should not read as "intense".
+    arousal *= 0.5 + 0.5 * min(1.0, speech_ratio / 0.5)
     semitones = _semitone_range(p10, p90)
 
     valence = 0.5 + 0.22 * np.tanh((semitones - 8.0) / 6.0)
